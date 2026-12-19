@@ -8,15 +8,17 @@ This repository holds a CV template for job applications in Germany. People open
 |---|---|---|
 | Template | `de/lebenslauf-vorlage.docx` | `en/cv-template.docx` |
 | Filled example (fictional) | `de/lebenslauf-beispiel.docx` | `en/cv-example.docx` |
+| LaTeX template | `latex/lebenslauf-vorlage.tex` | `latex/cv-template.tex` |
+| LaTeX example (fictional) | `latex/lebenslauf-beispiel.tex` | `latex/cv-example.tex` |
 | Guide: what goes in each section | `de/anleitung.md` | `en/guide.md` |
 
 Read the guide for the chosen language before you start. It covers photos, the AGG, work permits and foreign degrees.
 
 ## How to work
 
-1. **Ask first:** German or English CV? Is there an existing CV or a job advert to work from? Reply in the language the person writes in.
+1. **Ask first:** German or English CV? Word or LaTeX? (Word if unsure.) Is there an existing CV or a job advert to work from? Reply in the language the person writes in.
 2. **Collect the facts:** jobs, degrees, skills, languages and certificates, with month and year. Ask a few questions at a time.
-3. **Fill in a copy** of the template, saved in `my-cv/`. Git ignores that folder. Never overwrite the files in `de/` and `en/`.
+3. **Fill in a copy** of the template, saved in `my-cv/`. Git ignores that folder. Never overwrite the files in `de/`, `en/` and `latex/`.
 4. **Check it** with the list below, then give the person the Word file and, if you can make one, a PDF.
 
 ## Rules for the content
@@ -48,6 +50,14 @@ Keep the layout. It uses plain paragraphs with these styles, and no tables or te
 - Delete optional lines and sections that aren't used, including their heading.
 - The photo is a picture anchored in the name paragraph. If there is no photo, delete the picture but keep the name.
 - Don't add tables, text boxes, icons, columns or skill bars. Application software often can't read them.
+
+## Rules for the LaTeX file
+
+- Compile with XeLaTeX or Tectonic.
+- Use the existing commands: `\cventry{dates}{title}{company, city}` followed by an `itemize` list, and `\cvrow{label}{text}`.
+- Name and contact details are in `\cvheader`. For a photo, enter the file name in `\cvphoto`; leave it empty for none.
+- Escape `&`, `%`, `_` and `#` in the person's text.
+- Keep the font settings. They turn off joined letters such as "ffi", which software can misread.
 
 ## Check before you finish
 

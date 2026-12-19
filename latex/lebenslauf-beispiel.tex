@@ -1,0 +1,115 @@
+% Lebenslauf-Vorlage für Deutschland (CC0). Getestet mit XeLaTeX.
+% Alles in [Klammern] ersetzen und nicht benötigte optionale Zeilen löschen.
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  % Damit Software den Text im PDF richtig lesen kann
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+  % Keine verbundenen Buchstaben (ffi, fl), damit Software den Text richtig liest
+  \setmainfont{lmroman10-regular.otf}[Ligatures=NoCommon,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\fi
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=2cm,top=1.4cm,bottom=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lebenslauf},pdfauthor={}}
+
+% Optionales Foto: Dateiname eintragen, z. B. {foto.jpg}. Leer lassen = kein Foto.
+\newcommand{\cvphoto}{}
+
+% Layout
+\definecolor{accent}{HTML}{1F3A5F}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\raggedright
+\newlength{\datecol}\setlength{\datecol}{4.7cm}
+\newcommand{\cvsep}{\enspace|\enspace}
+\titleformat{\section}{\large\color{accent}}{}{0pt}{}[{\color{gray}\titlerule}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist[itemize]{label=\textbullet,leftmargin=\dimexpr\datecol+1em\relax,labelsep=0.5em,nosep}
+% \cvrow{Datum oder Bezeichnung}{Text}
+\newcommand{\cvrow}[2]{{\hangindent=\datecol\hangafter=1\makebox[\datecol][l]{#1}#2\par}\vspace{1pt}}
+% \cventry{Datum}{Titel}{Unternehmen oder Hochschule, Ort}
+\newcommand{\cventry}[3]{\vspace{3pt}{\hangindent=\datecol\hangafter=1\makebox[\datecol][l]{#1}\textbf{#2}\par}\nopagebreak{\leftskip=\datecol #3\par}\nopagebreak}
+
+% Kopfzeile
+\newcommand{\cvheader}{%
+  \centering
+  {\Huge Mara Beispiel\par}\vspace{4pt}
+  {\large Supply-Chain-Analystin\par}\vspace{4pt}
+  12345 Musterstadt\cvsep +49 30 23125 123\cvsep mara.beispiel@example.com\par
+  www.example.com/mara-beispiel\par
+  Arbeitserlaubnis: Blaue Karte EU, gültig bis 08/2029\par
+}
+
+\begin{document}
+
+\if\relax\detokenize\expandafter{\cvphoto}\relax
+  {\cvheader}
+\else
+  \begin{minipage}[c]{\dimexpr\linewidth-3cm\relax}\cvheader\end{minipage}\hfill
+  \begin{minipage}[c]{2.5cm}\includegraphics[width=2.5cm,height=3.2cm,keepaspectratio]{\cvphoto}\end{minipage}
+\fi
+
+\section*{Profil}
+Supply-Chain-Analystin mit fünf Jahren Erfahrung in Bestandsplanung und Lieferantensteuerung. Ich mache aus Lager- und Bestelldaten verständliche Entscheidungsgrundlagen und suche eine Position in der Logistikplanung eines Industrieunternehmens.
+
+\section*{Berufserfahrung}
+\cventry{09/2025 – heute}{Supply-Chain-Analystin}{Musterhandel GmbH, Musterstadt}
+\begin{itemize}
+  \item {}Plane Bestände für rund 1.200 Artikel in SAP und Excel
+  \item {}Senkte Fehlbestände innerhalb eines Jahres um 18 \%
+  \item {}Stimme Liefertermine mit Einkauf, Lager und 25 Lieferanten ab
+\end{itemize}
+\cventry{10/2023 – 08/2025}{Werkstudentin Logistik}{Beispiel Logistik AG, Musterstadt}
+\begin{itemize}
+  \item {}Erstellte wöchentliche Berichte zu Lieferzeiten und Transportkosten
+  \item {}Automatisierte einen Excel-Bericht und sparte damit vier Stunden pro Woche
+\end{itemize}
+\cventry{02/2020 – 07/2023}{Sachbearbeiterin Einkauf}{Ejemplo Foods S.A., Ciudad Ejemplo (Ausland)}
+\begin{itemize}
+  \item {}Betreute 40 Lieferanten von der Anfrage bis zur Rechnungsprüfung
+  \item {}Verhandelte Rahmenverträge und senkte die Einkaufskosten um 6 \%
+\end{itemize}
+
+\section*{Bildung}
+\cventry{10/2023 – 08/2025}{M.Sc. Logistik und Supply Chain Management}{Hochschule Musterstadt}
+\begin{itemize}
+  \item {}Note: 1,8\cvsep Masterarbeit: Bedarfsprognosen für saisonale Artikel
+\end{itemize}
+\cventry{02/2015 – 12/2019}{Licenciatura en Administración (BWL, Bachelor-Niveau)}{Universidad Ejemplo, Ciudad Ejemplo}
+\begin{itemize}
+  \item {}Zeugnisbewertung der ZAB liegt vor (04/2023)
+\end{itemize}
+
+\section*{Kenntnisse}
+\cvrow{Fachlich}{Bestandsplanung, Bedarfsprognose, Lieferantenmanagement, Reporting}
+\cvrow{IT und Software}{Excel (sehr gut), SAP MM (gut), Power BI (gut), SQL (Grundkenntnisse)}
+\cvrow{Führerschein}{Klasse B}
+
+\section*{Sprachen}
+\cvrow{Spanisch}{Muttersprache}
+\cvrow{Englisch}{C1, Zertifikat 05/2022}
+\cvrow{Deutsch}{B2, Zertifikat 03/2023}
+
+\section*{Zertifikate und Weiterbildung}
+\cvrow{11/2025}{Grundlagen Power BI, Beispiel-Akademie}
+\cvrow{06/2024}{Lean Management Basiskurs, Beispiel-Akademie}
+
+\section*{Stipendien und Ehrenamt}
+\cvrow{seit 04/2024}{Ehrenamtliche Sprachpatin, Musterverein Musterstadt e. V.}
+
+% Ort, Datum und Unterschrift (optional)
+\vspace{10pt}
+\makebox[6cm][l]{Musterstadt, 15.12.2026}Mara Beispiel
+
+\end{document}

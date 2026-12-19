@@ -1,0 +1,121 @@
+% CV template for Germany (CC0). Tested with XeLaTeX.
+% Replace everything in [brackets] and delete optional lines you do not need.
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  % Lets software read the text in the PDF correctly
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+  % No joined letters (ffi, fl), so software reads the text correctly
+  \setmainfont{lmroman10-regular.otf}[Ligatures=NoCommon,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\fi
+\usepackage[british]{babel}
+\usepackage[a4paper,margin=2cm,top=1.4cm,bottom=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={CV},pdfauthor={}}
+
+% Optional photo: enter the file name, e.g. {photo.jpg}. Leave empty for no photo.
+\newcommand{\cvphoto}{}
+
+% Layout
+\definecolor{accent}{HTML}{1F3A5F}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\raggedright
+\newlength{\datecol}\setlength{\datecol}{4.7cm}
+\newcommand{\cvsep}{\enspace|\enspace}
+\titleformat{\section}{\large\color{accent}}{}{0pt}{}[{\color{gray}\titlerule}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist[itemize]{label=\textbullet,leftmargin=\dimexpr\datecol+1em\relax,labelsep=0.5em,nosep}
+% \cvrow{date or label}{text}
+\newcommand{\cvrow}[2]{{\hangindent=\datecol\hangafter=1\makebox[\datecol][l]{#1}#2\par}\vspace{1pt}}
+% \cventry{dates}{title}{company or university, city}
+\newcommand{\cventry}[3]{\vspace{3pt}{\hangindent=\datecol\hangafter=1\makebox[\datecol][l]{#1}\textbf{#2}\par}\nopagebreak{\leftskip=\datecol #3\par}\nopagebreak}
+
+% Header
+\newcommand{\cvheader}{%
+  \centering
+  {\Huge [First name Last name]\par}\vspace{4pt}
+  {\large [Job title or target role]\par}\vspace{4pt}
+  [Postcode City]\cvsep [+49 000 0000000]\cvsep [name@example.com]\par
+  [linkedin.com/in/your-name]\cvsep [Portfolio or GitHub]\par
+  [Optional: work permit, e.g. EU Blue Card, valid until MM/YYYY]\par
+  [Optional: date of birth\cvsep nationality\cvsep marital status]\par
+}
+
+\begin{document}
+
+\if\relax\detokenize\expandafter{\cvphoto}\relax
+  {\cvheader}
+\else
+  \begin{minipage}[c]{\dimexpr\linewidth-3cm\relax}\cvheader\end{minipage}\hfill
+  \begin{minipage}[c]{2.5cm}\includegraphics[width=2.5cm,height=3.2cm,keepaspectratio]{\cvphoto}\end{minipage}
+\fi
+
+\section*{Profile}
+[2–3 sentences: who you are professionally, what you do especially well and what you are looking for. Adapt this text to each job.]
+
+\section*{Professional Experience}
+\cventry{[MM/YYYY] – present}{[Job title]}{[Company], [City]}
+\begin{itemize}
+  \item {}[Task or project: verb + what you do + tools you use]
+  \item {}[Result, with a number if possible, e.g. “cut processing time by 20\%”]
+  \item {}[Responsibility, e.g. team size, budget, departments you work with]
+\end{itemize}
+\cventry{[MM/YYYY – MM/YYYY]}{[Job title]}{[Company], [City, Country]}
+\begin{itemize}
+  \item {}[Most important task, matched to the job advert]
+  \item {}[Result or achievement]
+\end{itemize}
+\cventry{[MM/YYYY – MM/YYYY]}{[Internship, working student role or part-time job]}{[Company], [City]}
+\begin{itemize}
+  \item {}[Task or result]
+\end{itemize}
+
+\section*{Education}
+\cventry{[MM/YYYY – MM/YYYY]}{[Degree and subject, e.g. M.Sc. Computer Science]}{[University], [City]}
+\begin{itemize}
+  \item {}[Grade, e.g. 1.8 (German scale)\cvsep focus areas\cvsep thesis title]
+\end{itemize}
+\cventry{[MM/YYYY – MM/YYYY]}{[Original degree title (German equivalent)]}{[University], [City, Country]}
+\begin{itemize}
+  \item {}[For a degree from abroad: status of recognition or Statement of Comparability]
+\end{itemize}
+\cventry{[MM/YYYY]}{[School-leaving certificate]}{[School], [City]}
+
+\section*{Projects}
+\cventry{[MM/YYYY – MM/YYYY]}{[Optional: project name]}{[Context or partner]\cvsep [Link]}
+\begin{itemize}
+  \item {}[Goal, your contribution, methods and result]
+\end{itemize}
+
+\section*{Skills}
+\cvrow{Professional}{[e.g. project management, accounting, data analysis]}
+\cvrow{IT and software}{[e.g. Excel (advanced), SAP (good), SQL (basic)]}
+\cvrow{Driving licence}{[Optional: class B]}
+
+\section*{Languages}
+\cvrow{[Language]}{Native speaker}
+\cvrow{German}{[A1–C2], [certificate, MM/YYYY]}
+\cvrow{English}{[A1–C2], [certificate, MM/YYYY]}
+
+\section*{Certificates and Training}
+\cvrow{[MM/YYYY]}{[Certificate or course], [provider]}
+
+\section*{Scholarships and Volunteering}
+\cvrow{[MM/YYYY – MM/YYYY]}{[Optional: scholarship, award or volunteer role], [organisation]}
+
+% Place, date and signature (optional)
+\vspace{10pt}
+\makebox[6cm][l]{[City], [DD.MM.YYYY]}[Optional: signature]
+
+\end{document}

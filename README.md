@@ -1,6 +1,6 @@
 # CV template for Germany (Lebenslauf)
 
-A free Word template for job applications in Germany, in **German** and **English**. It is a tabular CV with the newest entry first, made with plain text and standard headings so that both people and applicant tracking systems (ATS) can read it.
+A free Word and LaTeX template for job applications in Germany, in **German** and **English**. It is a tabular CV with the newest entry first, made with plain text and standard headings so that both people and applicant tracking systems (ATS) can read it.
 
 *Deutsche Kurzfassung: [siehe unten](#deutsch).*
 
@@ -12,6 +12,8 @@ A free Word template for job applications in Germany, in **German** and **Englis
 | Template (PDF preview) | [lebenslauf-vorlage.pdf](de/lebenslauf-vorlage.pdf) | [cv-template.pdf](en/cv-template.pdf) |
 | **Filled example** (Word) | [lebenslauf-beispiel.docx](de/lebenslauf-beispiel.docx?raw=true) | [cv-example.docx](en/cv-example.docx?raw=true) |
 | Filled example (PDF) | [lebenslauf-beispiel.pdf](de/lebenslauf-beispiel.pdf) | [cv-example.pdf](en/cv-example.pdf) |
+| **Template** (LaTeX) | [lebenslauf-vorlage.tex](latex/lebenslauf-vorlage.tex) ([PDF](latex/lebenslauf-vorlage.pdf)) | [cv-template.tex](latex/cv-template.tex) ([PDF](latex/cv-template.pdf)) |
+| Filled example (LaTeX) | [lebenslauf-beispiel.tex](latex/lebenslauf-beispiel.tex) ([PDF](latex/lebenslauf-beispiel.pdf)) | [cv-example.tex](latex/cv-example.tex) ([PDF](latex/cv-example.pdf)) |
 | **How to fill it in** | [Anleitung](de/anleitung.md) | [Guide](en/guide.md) |
 
 To get everything at once, click **Code → Download ZIP** at the top of this page.
@@ -33,6 +35,17 @@ The person, companies and schools in the example are made up.
 4. Read the [guide](en/guide.md), especially if you are applying from abroad or have a foreign degree.
 5. Search for `[` to make sure no placeholder is left, then save as PDF: `Lastname_Firstname_CV.pdf`.
 
+## LaTeX version
+
+Same content and sections as the Word version, in a classic LaTeX look.
+
+- **Overleaf:** create a blank project, replace the content of `main.tex` with the `.tex` file, and choose **XeLaTeX** as the compiler in the settings.
+- **On your computer:** run `xelatex cv-template.tex`, or `tectonic cv-template.tex` with [Tectonic](https://tectonic-typesetting.github.io/).
+- **Photo:** put the image next to the `.tex` file and enter its name in `\newcommand{\cvphoto}{}`. Leave it empty for no photo.
+- Write `\&`, `\%`, `\_` and `\#` instead of `&`, `%`, `_` and `#`.
+
+The files are tested with XeLaTeX. They also contain settings for pdfLaTeX, but that is not tested yet.
+
 ## Fill it in with Claude (optional)
 
 The file [CLAUDE.md](CLAUDE.md) tells Claude how to fill in this template with you.
@@ -48,7 +61,7 @@ No. They are voluntary. The [guide](en/guide.md#photo-and-personal-details) expl
 
 ## Deutsch
 
-Kostenlose Word-Vorlage für einen tabellarischen Lebenslauf, auf Deutsch und Englisch.
+Kostenlose Word- und LaTeX-Vorlage für einen tabellarischen Lebenslauf, auf Deutsch und Englisch.
 
 1. [Vorlage herunterladen](de/lebenslauf-vorlage.docx?raw=true).
 2. Alles in `[eckigen Klammern]` ersetzen und nicht benötigte optionale Zeilen löschen.

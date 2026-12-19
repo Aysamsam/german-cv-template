@@ -1,0 +1,121 @@
+% Lebenslauf-Vorlage für Deutschland (CC0). Getestet mit XeLaTeX.
+% Alles in [Klammern] ersetzen und nicht benötigte optionale Zeilen löschen.
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  % Damit Software den Text im PDF richtig lesen kann
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+  % Keine verbundenen Buchstaben (ffi, fl), damit Software den Text richtig liest
+  \setmainfont{lmroman10-regular.otf}[Ligatures=NoCommon,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\fi
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=2cm,top=1.4cm,bottom=1.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lebenslauf},pdfauthor={}}
+
+% Optionales Foto: Dateiname eintragen, z. B. {foto.jpg}. Leer lassen = kein Foto.
+\newcommand{\cvphoto}{}
+
+% Layout
+\definecolor{accent}{HTML}{1F3A5F}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\raggedright
+\newlength{\datecol}\setlength{\datecol}{4.7cm}
+\newcommand{\cvsep}{\enspace|\enspace}
+\titleformat{\section}{\large\color{accent}}{}{0pt}{}[{\color{gray}\titlerule}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist[itemize]{label=\textbullet,leftmargin=\dimexpr\datecol+1em\relax,labelsep=0.5em,nosep}
+% \cvrow{Datum oder Bezeichnung}{Text}
+\newcommand{\cvrow}[2]{{\hangindent=\datecol\hangafter=1\makebox[\datecol][l]{#1}#2\par}\vspace{1pt}}
+% \cventry{Datum}{Titel}{Unternehmen oder Hochschule, Ort}
+\newcommand{\cventry}[3]{\vspace{3pt}{\hangindent=\datecol\hangafter=1\makebox[\datecol][l]{#1}\textbf{#2}\par}\nopagebreak{\leftskip=\datecol #3\par}\nopagebreak}
+
+% Kopfzeile
+\newcommand{\cvheader}{%
+  \centering
+  {\Huge [Vorname Nachname]\par}\vspace{4pt}
+  {\large [Berufsbezeichnung oder Zielposition]\par}\vspace{4pt}
+  [PLZ Ort]\cvsep [+49 000 0000000]\cvsep [name@beispiel.de]\par
+  [linkedin.com/in/ihr-name]\cvsep [Portfolio oder GitHub]\par
+  [Optional: Arbeitserlaubnis, z. B. Blaue Karte EU, gültig bis MM/JJJJ]\par
+  [Optional: Geburtsdatum\cvsep Staatsangehörigkeit\cvsep Familienstand]\par
+}
+
+\begin{document}
+
+\if\relax\detokenize\expandafter{\cvphoto}\relax
+  {\cvheader}
+\else
+  \begin{minipage}[c]{\dimexpr\linewidth-3cm\relax}\cvheader\end{minipage}\hfill
+  \begin{minipage}[c]{2.5cm}\includegraphics[width=2.5cm,height=3.2cm,keepaspectratio]{\cvphoto}\end{minipage}
+\fi
+
+\section*{Profil}
+[2–3 Sätze: Wer sind Sie beruflich, was können Sie besonders gut und was suchen Sie? Passen Sie diesen Text an jede Stelle an.]
+
+\section*{Berufserfahrung}
+\cventry{[MM/JJJJ] – heute}{[Position]}{[Unternehmen], [Ort]}
+\begin{itemize}
+  \item {}[Aufgabe oder Projekt: Verb + was Sie tun + womit]
+  \item {}[Ergebnis, möglichst mit Zahl, z. B. „Bearbeitungszeit um 20 \% gesenkt“]
+  \item {}[Verantwortung, z. B. Teamgröße, Budget, Schnittstellen]
+\end{itemize}
+\cventry{[MM/JJJJ – MM/JJJJ]}{[Position]}{[Unternehmen], [Ort, Land]}
+\begin{itemize}
+  \item {}[Wichtigste Aufgabe, passend zur Stellenanzeige]
+  \item {}[Ergebnis oder Erfolg]
+\end{itemize}
+\cventry{[MM/JJJJ – MM/JJJJ]}{[Praktikum, Werkstudium oder Nebenjob]}{[Unternehmen], [Ort]}
+\begin{itemize}
+  \item {}[Aufgabe oder Ergebnis]
+\end{itemize}
+
+\section*{Bildung}
+\cventry{[MM/JJJJ – MM/JJJJ]}{[Abschluss und Fach, z. B. M.Sc. Informatik]}{[Hochschule], [Ort]}
+\begin{itemize}
+  \item {}[Note, z. B. 1,8\cvsep Schwerpunkte\cvsep Titel der Abschlussarbeit]
+\end{itemize}
+\cventry{[MM/JJJJ – MM/JJJJ]}{[Abschluss im Original (deutsche Entsprechung)]}{[Hochschule], [Ort, Land]}
+\begin{itemize}
+  \item {}[Bei ausländischem Abschluss: Stand der Anerkennung oder Zeugnisbewertung]
+\end{itemize}
+\cventry{[MM/JJJJ]}{[Schulabschluss, z. B. Abitur]}{[Schule], [Ort]}
+
+\section*{Projekte}
+\cventry{[MM/JJJJ – MM/JJJJ]}{[Optional: Projektname]}{[Rahmen oder Partner]\cvsep [Link]}
+\begin{itemize}
+  \item {}[Ziel, Ihr Beitrag, Methoden und Ergebnis]
+\end{itemize}
+
+\section*{Kenntnisse}
+\cvrow{Fachlich}{[z. B. Projektmanagement, Buchhaltung, Datenanalyse]}
+\cvrow{IT und Software}{[z. B. Excel (sehr gut), SAP (gut), SQL (Grundkenntnisse)]}
+\cvrow{Führerschein}{[Optional: Klasse B]}
+
+\section*{Sprachen}
+\cvrow{[Sprache]}{Muttersprache}
+\cvrow{Deutsch}{[A1–C2], [Zertifikat, MM/JJJJ]}
+\cvrow{Englisch}{[A1–C2], [Zertifikat, MM/JJJJ]}
+
+\section*{Zertifikate und Weiterbildung}
+\cvrow{[MM/JJJJ]}{[Zertifikat oder Kurs], [Anbieter]}
+
+\section*{Stipendien und Ehrenamt}
+\cvrow{[MM/JJJJ – MM/JJJJ]}{[Optional: Stipendium, Auszeichnung oder Ehrenamt], [Organisation]}
+
+% Ort, Datum und Unterschrift (optional)
+\vspace{10pt}
+\makebox[6cm][l]{[Ort], [TT.MM.JJJJ]}[Optional: Unterschrift]
+
+\end{document}

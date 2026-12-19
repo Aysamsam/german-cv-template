@@ -33,6 +33,15 @@ The person, companies and schools in the example are made up.
 4. Read the [guide](en/guide.md), especially if you are applying from abroad or have a foreign degree.
 5. Search for `[` to make sure no placeholder is left, then save as PDF: `Lastname_Firstname_CV.pdf`.
 
+## Fill it in with Claude (optional)
+
+The file [CLAUDE.md](CLAUDE.md) tells Claude how to fill in this template with you.
+
+- **Claude Code:** download or clone this repository, open the folder and write: *"Help me fill in my CV."* Claude reads `CLAUDE.md` by itself.
+- **Claude app or website:** upload `CLAUDE.md`, the Word template and the [guide](en/guide.md), then write: *"Follow CLAUDE.md and help me fill in my CV."*
+
+Check every line yourself before you send it. Your CV contains personal data, so only share what you are comfortable with. Claude is not needed to use the template.
+
 ## Photo, birth date, marital status: do I need them?
 
 No. They are voluntary. The [guide](en/guide.md#photo-and-personal-details) explains why.
@@ -44,6 +53,8 @@ Kostenlose Word-Vorlage für einen tabellarischen Lebenslauf, auf Deutsch und En
 1. [Vorlage herunterladen](de/lebenslauf-vorlage.docx?raw=true).
 2. Alles in `[eckigen Klammern]` ersetzen und nicht benötigte optionale Zeilen löschen.
 3. Die [Anleitung](de/anleitung.md) lesen und den fertigen Lebenslauf als PDF speichern.
+
+Mit Claude ausfüllen (optional): `CLAUDE.md`, Vorlage und Anleitung hochladen und schreiben: *„Folge CLAUDE.md und hilf mir, meinen Lebenslauf auszufüllen.“*
 
 Person, Unternehmen und Hochschulen im Beispiel sind erfunden.
 

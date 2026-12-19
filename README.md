@@ -46,3 +46,9 @@ Kostenlose Word-Vorlage für einen tabellarischen Lebenslauf, auf Deutsch und En
 3. Die [Anleitung](de/anleitung.md) lesen und den fertigen Lebenslauf als PDF speichern.
 
 Person, Unternehmen und Hochschulen im Beispiel sind erfunden.
+
+## Licence
+
+[CC0 1.0](LICENSE): free to use, change and share, also commercially. No credit needed.
+
+*Frei nutzbar, auch kommerziell. Keine Namensnennung nötig.*
